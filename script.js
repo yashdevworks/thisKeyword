@@ -29,10 +29,26 @@ const userManager = {
     },
     renderUi: function () {
         document.querySelector(".users").innerHTML = "";
-        this.users.forEach(function (user) {
+        this.users.forEach((user, index) => {
             const card = document.createElement("div");
             card.className =
-                "bg-white/90 backdrop-blur rounded-2xl shadow-xl p-8 flex flex-col items-center border border-blue-100 hover:scale-105 transition";
+                "bg-white/90 backdrop-blur rounded-2xl shadow-xl p-8 flex flex-col items-center border border-blue-100 hover:scale-105 transition mb-5";
+
+
+            // ❌ Remove Button 
+            const removeBtn = document.createElement("button");
+            removeBtn.innerHTML = "Remove";
+            removeBtn.className =
+                "mt-6 px-4 py-2 rounded-lg bg-red-100 text-red-500 text-sm font-medium hover:bg-red-100 transition";
+
+
+            removeBtn.addEventListener("click", () => {
+                this.removeUser(index);
+            });
+
+            card.appendChild(removeBtn);
+
+
 
             // Image
             const img = document.createElement("img");
@@ -61,11 +77,14 @@ const userManager = {
             card.appendChild(desc);
 
             // Finally, append the card wherever needed, for example:
-
+            card.appendChild(removeBtn);
             document.querySelector(".users").appendChild(card);
         })
     },
-    removeUser: function () { },
+    removeUser: function (index) {
+        this.users.splice(index, 1)
+        this.renderUi()
+    },
 }
 
 userManager.init()
